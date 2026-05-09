@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>NeuroMind | A Jornada Neural</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+        :root {
+            --neon-cyan: #00e5ff;
+            --neon-purple: #b44dff;
+            --neon-pink: #ff2d95;
+            --neon-green: #00ff88;
+            --neon-gold: #ffd700;
+            --bg-deep: #020510;
+            --bg-card: rgba(10, 15, 35, 0.7);
+            --text-primary: #e8f0ff;
+            --text-secondary: #b0c8e8;
+            --border-glow: rgba(0, 200, 255, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Space Grotesk', sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        /* Fundo animado melhorado */
+        .bg-universe {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(0, 180, 255, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 60%, rgba(140, 0, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(255, 0, 100, 0.04) 0%, transparent 50%),
+                #020510;
+            z-index: -5;
+            animation: bgShift 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes bgShift {
+            0% {
+                background-position: 0% 0%, 100% 100%, 50% 50%;
+            }
+            100% {
+                background-position: 5% 5%, 95% 95%, 55% 45%;
+            }
+        }
+
+        .neural-mesh {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 200, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 200, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -4;
+            pointer-events: none;
+            animation: meshPulse 8s infinite alternate;
+        }
+
+        @keyframes meshPulse {
+            0% {
+                opacity: 0.4;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0.8;
+                transform: scale(1.02);
+            }
+        }
+
+        .particles-layer {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle-dot {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--neon-cyan);
+            animation: floatUp linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.2;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.5) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Container principal */
+        .app-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========== HEADER COM ANIMAÇÃO DE FLUTUAÇÃO ========== */
+        .game-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(0, 200, 255, 0.15);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            animation: gentleFloat 6s infinite ease-in-out;
+        }
+
+        @keyframes gentleFloat {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            30% {
+                transform: translateY(-6px);
+            }
+            60% {
+                transform: translateY(-3px);
+            }
+        }
+
+        .logo-text {
+            font-family: 'Orbitron', 'Space Grotesk', sans-serif;
+            font-weight: 800;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            background: linear-gradient(135deg, #fff 0%, #7df0ff 40%, #b08fff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+            filter: drop-shadow(0 0 18px rgba(0, 200, 255, 0.6));
+            line-height: 1;
+            white-space: nowrap;
+            animation: logoGlow 4s infinite alternate;
+        }
+
+        @keyframes logoGlow {
+            0% {
+                filter: drop-shadow(0 0 15px rgba(0, 200, 255, 0.5));
+            }
+            100% {
+                filter: drop-shadow(0 0 30px rgba(0, 200, 255, 0.9));
+            }
+        }
+
+        .logo-sub {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 500;
+            font-size: 0.8rem;
+            color: var(--neon-cyan);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.8;
+            white-space: nowrap;
+            animation: subtitleFloat 5s infinite ease-in-out;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes subtitleFloat {
+            0%,
+            100% {
+                transform: translateY(0px);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(-4px);
+                opacity: 1;
+            }
+        }
+
+        .player-stats {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .stat-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0, 200, 255, 0.08);
+            border: 1px solid rgba(0, 200, 255, 0.2);
+            border-radius: 30px;
+            padding: 0.5rem 1.2rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+            animation: badgeFloat 7s infinite ease-in-out;
+            transition: all 0.3s ease;
+        }
+
+        .stat-badge:nth-child(1) {
+            animation-delay: 0s;
+        }
+        .stat-badge:nth-child(2) {
+            animation-delay: 0.8s;
+        }
+        .stat-badge:nth-child(3) {
+            animation-delay: 1.6s;
+        }
+
+        @keyframes badgeFloat {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            25% {
+                transform: translateY(-5px);
+            }
+            75% {
+                transform: translateY(-2px);
+            }
+        }
+
+        .stat-badge:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 200, 255, 0.3);
+        }
+
+        .stat-icon {
+            font-size: 1.2rem;
+            animation: iconSpin 4s infinite ease-in-out;
+        }
+
+        @keyframes iconSpin {
+            0%,
+            100% {
+                transform: rotate(0deg) scale(1);
+            }
+            50% {
+                transform: rotate(10deg) scale(1.2);
+            }
+        }
+
+        .xp-highlight {
+            color: var(--neon-gold);
+            font-weight: 700;
+            animation: xpPulse 2s infinite alternate;
+        }
+
+        @keyframes xpPulse {
+            0% {
+                text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+            }
+            100% {
+                text-shadow: 0 0 15px rgba(255, 215, 0, 0.9);
+            }
+        }
+
+        /* ========== HERO / CÉREBRO COM FLUTUAÇÃO MELHORADA ========== */
+        .hero-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 2rem 0 3rem;
+        }
+
+        .brain-stage {
+            position: relative;
+            width: min(320px, 75vw);
+            height: min(320px, 75vw);
+            margin: 2rem auto;
+            cursor: pointer;
+            animation: brainStageFloat 8s infinite ease-in-out;
+        }
+
+        @keyframes brainStageFloat {
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-12px) rotate(1deg);
+            }
+            50% {
+                transform: translateY(-6px) rotate(0deg);
+            }
+            75% {
+                transform: translateY(-15px) rotate(-1deg);
+            }
+        }
+
+        .brain-sphere {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 35%, rgba(0, 220, 255, 0.2) 0%, rgba(0, 30, 80, 0.3) 70%);
+            border: 2.5px solid rgba(0, 210, 255, 0.5);
+            box-shadow:
+                0 0 40px rgba(0, 180, 255, 0.3),
+                0 0 80px rgba(0, 140, 255, 0.15),
+                inset 0 0 40px rgba(0, 200, 255, 0.15);
+            position: relative;
+            transition: all 0.4s ease;
+            animation: sphereBreath 5s infinite ease-in-out;
+        }
+
+        @keyframes sphereBreath {
+            0%,
+            100% {
+                box-shadow: 0 0 40px rgba(0, 180, 255, 0.3), 0 0 80px rgba(0, 140, 255, 0.15);
+            }
+            50% {
+                box-shadow: 0 0 60px rgba(0, 200, 255, 0.5), 0 0 120px rgba(0, 150, 255, 0.3);
+            }
+        }
+
+        /* Regiões cerebrais com animações individuais */
+        .brain-region {
+            position: absolute;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(6px);
+            z-index: 2;
+            animation: regionFloat 6s infinite ease-in-out;
+        }
+
+        @keyframes regionFloat {
+            0%,
+            100% {
+                transform: translate(0px, 0px);
+            }
+            25% {
+                transform: translate(3px, -4px);
+            }
+            50% {
+                transform: translate(-2px, -2px);
+            }
+            75% {
+                transform: translate(2px, -6px);
+            }
+        }
+
+        .region-hippocampus {
+            width: 75px;
+            height: 75px;
+            background: rgba(0, 220, 255, 0.35);
+            top: 28%;
+            left: 32%;
+            animation-delay: 0s;
+        }
+        .region-occipital {
+            width: 65px;
+            height: 65px;
+            background: rgba(160, 60, 255, 0.3);
+            top: 30%;
+            right: 8%;
+            animation-delay: 0.5s;
+        }
+        .region-cerebellum {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 50, 120, 0.28);
+            bottom: 12%;
+            right: 22%;
+            animation-delay: 1s;
+        }
+        .region-pons {
+            width: 55px;
+            height: 55px;
+            background: rgba(0, 140, 255, 0.32);
+            bottom: 30%;
+            left: 34%;
+            animation-delay: 1.5s;
+        }
+        .region-frontal {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 180, 0, 0.25);
+            top: 10%;
+            left: 38%;
+            animation-delay: 2s;
+        }
+
+        .brain-region:hover {
+            animation-play-state: paused;
+            transform: scale(1.15) !important;
+            border-color: #fff;
+            box-shadow: 0 0 30px var(--neon-cyan), 0 0 60px rgba(0, 180, 255, 0.8);
+            z-index: 10;
+        }
+
+        .brain-region.active-region {
+            background: var(--neon-cyan) !important;
+            border-color: #fff;
+            box-shadow: 0 0 40px var(--neon-cyan), 0 0 80px rgba(0, 200, 255, 0.9);
+            animation: activeRegionPulse 0.8s infinite alternate !important;
+        }
+
+        @keyframes activeRegionPulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 30px var(--neon-cyan), 0 0 60px rgba(0, 200, 255, 0.7);
+            }
+            100% {
+                transform: scale(1.08);
+                box-shadow: 0 0 55px var(--neon-cyan), 0 0 100px rgba(0, 200, 255, 1);
+            }
+        }
+
+        .region-label {
+            position: absolute;
+            bottom: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 2px 10px;
+            border-radius: 12px;
+            white-space: nowrap;
+            pointer-events: none;
+            letter-spacing: 0.5px;
+            animation: labelFloat 4s infinite ease-in-out;
+        }
+
+        @keyframes labelFloat {
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0px);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-4px);
+            }
+        }
+
+        .phase-indicator {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            color: var(--neon-cyan);
+            letter-spacing: 2px;
+            margin-top: 1rem;
+            animation: phasePulse 3s infinite alternate;
+        }
+
+        @keyframes phasePulse {
+            0% {
+                opacity: 0.7;
+                transform: translateY(0px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(-3px);
+            }
+        }
+
+        /* ========== PAINEL DE INFORMAÇÃO COM FLUTUAÇÃO ========== */
+        .info-dashboard {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glow);
+            border-radius: 24px;
+            padding: 2rem;
+            margin: 2rem 0;
+            backdrop-filter: blur(20px);
+            transition: all 0.4s ease;
+            animation: panelFloat 7s infinite ease-in-out;
+        }
+
+        @keyframes panelFloat {
+            0%,
+            100% {
+                transform: translateY(0px);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            }
+            50% {
+                transform: translateY(-5px);
+                box-shadow: 0 20px 40px rgba(0, 180, 255, 0.15);
+            }
+        }
+
+        .info-dashboard h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            margin-bottom: 0.8rem;
+            font-size: 1.6rem;
+            animation: titleGlow 3s infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% {
+                text-shadow: 0 0 5px rgba(0, 200, 255, 0.3);
+            }
+            100% {
+                text-shadow: 0 0 20px rgba(0, 200, 255, 0.7);
+            }
+        }
+
+        /* ========== CARDS DE MISSÃO COM FLUTUAÇÃO ========== */
+        .missions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .mission-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 1.8rem;
+            backdrop-filter: blur(15px);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: cardFloat 8s infinite ease-in-out;
+        }
+
+        .mission-card:nth-child(1) {
+            animation-delay: 0s;
+        }
+        .mission-card:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+        .mission-card:nth-child(3) {
+            animation-delay: 1.2s;
+        }
+
+        @keyframes cardFloat {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            30% {
+                transform: translateY(-8px);
+            }
+            60% {
+                transform: translateY(-4px);
+            }
+        }
+
+        .mission-card:hover {
+            animation-play-state: paused;
+            border-color: var(--neon-cyan);
+            transform: translateY(-12px) !important;
+            box-shadow: 0 25px 50px rgba(0, 180, 255, 0.25);
+        }
+
+        .mission-card.locked {
+            opacity: 0.5;
+            filter: grayscale(0.4);
+            pointer-events: none;
+        }
+
+        .mission-card.completed {
+            border-color: var(--neon-green);
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.2);
+        }
+
+        .mission-level {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            color: var(--neon-cyan);
+            letter-spacing: 2px;
+            margin-bottom: 0.8rem;
+        }
+
+        .mission-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .mission-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            animation: iconBounce 3s infinite ease-in-out;
+            display: inline-block;
+        }
+
+        @keyframes iconBounce {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* ========== DESAFIO COM ANIMAÇÕES ========== */
+        .challenge-panel {
+            background: rgba(20, 25, 50, 0.8);
+            border: 1px solid var(--border-glow);
+            border-radius: 24px;
+            padding: 2rem;
+            margin: 2rem 0;
+            backdrop-filter: blur(20px);
+            animation: panelFloat 7s infinite ease-in-out;
+            animation-delay: 1s;
+        }
+
+        .option-btn {
+            padding: 1.1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            text-align: left;
+            color: #d0ddf5;
+            animation: optionFloat 5s infinite ease-in-out;
+        }
+
+        .option-btn:nth-child(1) {
+            animation-delay: 0s;
+        }
+        .option-btn:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        .option-btn:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        .option-btn:nth-child(4) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes optionFloat {
+            0%,
+            100% {
+                transform: translateX(0px);
+            }
+            50% {
+                transform: translateX(5px);
+            }
+        }
+
+        .option-btn:hover:not(.disabled) {
+            animation-play-state: paused;
+            background: rgba(0, 200, 255, 0.1);
+            border-color: var(--neon-cyan);
+            color: #fff;
+            transform: translateX(10px) !important;
+        }
+
+        /* ========== CONQUISTAS COM FLUTUAÇÃO ========== */
+        .achievement-badge {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.4s ease;
+            animation: badgeFloat 6s infinite ease-in-out;
+        }
+
+        .achievement-badge:nth-child(1) {
+            animation-delay: 0s;
+        }
+        .achievement-badge:nth-child(2) {
+            animation-delay: 0.7s;
+        }
+        .achievement-badge:nth-child(3) {
+            animation-delay: 1.4s;
+        }
+        .achievement-badge:nth-child(4) {
+            animation-delay: 2.1s;
+        }
+
+        .achievement-badge.earned {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: var(--neon-gold);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+            animation: earnedBadgeFloat 3s infinite alternate !important;
+        }
+
+        @keyframes earnedBadgeFloat {
+            0% {
+                transform: translateY(0px) rotate(0deg);
+                box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+            }
+            100% {
+                transform: translateY(-8px) rotate(5deg);
+                box-shadow: 0 0 30px rgba(255, 215, 0, 0.7);
+            }
+        }
+
+        /* ========== BOTÕES COM ANIMAÇÃO ========== */
+        .btn-primary {
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #0070ff, #8b3dff);
+            border: none;
+            border-radius: 50px;
+            color: #fff;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(0, 120, 255, 0.4);
+            animation: buttonGlow 3s infinite alternate;
+        }
+
+        @keyframes buttonGlow {
+            0% {
+                box-shadow: 0 8px 25px rgba(0, 120, 255, 0.4);
+            }
+            100% {
+                box-shadow: 0 12px 35px rgba(0, 150, 255, 0.7);
+            }
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            animation-play-state: paused;
+        }
+
+        .btn-secondary {
+            padding: 0.7rem 1.8rem;
+            background: transparent;
+            border: 1.5px solid var(--neon-cyan);
+            border-radius: 30px;
+            color: var(--neon-cyan);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: secondaryPulse 2s infinite alternate;
+        }
+
+        @keyframes secondaryPulse {
+            0% {
+                border-color: rgba(0, 229, 255, 0.5);
+            }
+            100% {
+                border-color: rgba(0, 229, 255, 1);
+            }
+        }
+
+        /* ========== FOOTER ========== */
+        .app-footer {
+            text-align: center;
+            padding: 2rem 0;
+            opacity: 0.5;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            margin-top: 3rem;
+            animation: footerFade 4s infinite alternate;
+        }
+
+        @keyframes footerFade {
+            0% {
+                opacity: 0.4;
+            }
+            100% {
+                opacity: 0.6;
+            }
+        }
+
+        /* ========== EMOJI ANIMATIONS ========== */
+        .floating-emoji {
+            display: inline-block;
+            animation: emojiFloat 4s infinite ease-in-out;
+        }
+
+        @keyframes emojiFloat {
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-8px) rotate(5deg);
+            }
+            75% {
+                transform: translateY(-3px) rotate(-3deg);
+            }
+        }
+
+        /* ========== RESPONSIVO ========== */
+        @media (max-width: 768px) {
+            .game-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .logo-text {
+                font-size: 2.2rem;
+            }
+            .brain-stage {
+                width: min(250px, 70vw);
+                height: min(250px, 70vw);
+            }
+            .region-hippocampus {
+                width: 55px;
+                height: 55px;
+            }
+            .region-occipital {
+                width: 48px;
+                height: 48px;
+            }
+            .region-cerebellum {
+                width: 50px;
+                height: 50px;
+            }
+            .region-pons {
+                width: 40px;
+                height: 40px;
+            }
+            .region-frontal {
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .logo-text {
+                font-size: 1.8rem;
+            }
+            .brain-stage {
+                width: 200px;
+                height: 200px;
+            }
+            .region-hippocampus {
+                width: 44px;
+                height: 44px;
+            }
+            .region-occipital {
+                width: 38px;
+                height: 38px;
+            }
+            .region-cerebellum {
+                width: 40px;
+                height: 40px;
+            }
+            .region-pons {
+                width: 32px;
+                height: 32px;
+            }
+            .region-frontal {
+                width: 36px;
+                height: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-universe"></div>
+    <div class="neural-mesh"></div>
+    <div class="particles-layer" id="particlesLayer"></div>
+
+    <div class="app-container">
+        <!-- HEADER COM ESTATÍSTICAS FLUTUANTES -->
+        <header class="game-header">
+            <div class="logo-area">
+                <span class="logo-text">NeuroMind</span>
+                <span class="logo-sub">✨ Jornada Neural</span>
+            </div>
+            <div class="player-stats">
+                <div class="stat-badge">
+                    <span class="stat-icon">🧠</span>
+                    <span>Nível <strong id="playerLevel">1</strong></span>
+                </div>
+                <div class="stat-badge">
+                    <span class="stat-icon">⭐</span>
+                    <span>XP: <strong class="xp-highlight" id="totalXP">0</strong></span>
+                </div>
+                <div class="stat-badge">
+                    <span class="stat-icon">🏆</span>
+                    <span id="conquistasCount">0/4</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- HERO COM CÉREBRO INTERATIVO FLUTUANTE -->
+        <section class="hero-section">
+            <div class="brain-stage" id="brainStage">
+                <div class="brain-sphere" id="brainSphere">
+                    <div class="brain-region region-hippocampus" data-region="hippocampus" data-title="Hipocampo" data-desc="Centro da memória explícita. Essencial para aprender novos fatos e eventos.">
+                        <span class="region-label">Hipocampo</span>
+                    </div>
+                    <div class="brain-region region-occipital" data-region="occipital" data-title="Lobo Occipital" data-desc="Processamento visual primário. Interpreta cores, formas e movimento.">
+                        <span class="region-label">Occipital</span>
+                    </div>
+                    <div class="brain-region region-cerebellum" data-region="cerebellum" data-title="Cerebelo" data-desc="Coordenação motora fina e equilíbrio. Fundamental para habilidades motoras.">
+                        <span class="region-label">Cerebelo</span>
+                    </div>
+                    <div class="brain-region region-pons" data-region="pons" data-title="Ponte" data-desc="Ponte de comunicação entre hemisférios. Regula ciclo sono-vigília.">
+                        <span class="region-label">Ponte</span>
+                    </div>
+                    <div class="brain-region region-frontal" data-region="frontal" data-title="Córtex Frontal" data-desc="Tomada de decisão, planejamento e personalidade. CEO do cérebro.">
+                        <span class="region-label">Frontal</span>
+                    </div>
+                </div>
+            </div>
+            <p class="phase-indicator">🔬 FASE ATUAL: Descoberta Inicial</p>
+        </section>
+
+        <!-- PAINEL DE INFORMAÇÃO DA REGIÃO -->
+        <section class="info-dashboard" id="infoDashboard">
+            <h2 id="regionTitle">🧠 Explore o Cérebro</h2>
+            <p id="regionDescription">Toque em uma região colorida no modelo 3D acima para descobrir suas funções neurocientíficas. Cada região possui uma animação sutil de flutuação para representar a atividade neural constante.</p>
+        </section>
+
+        <!-- MISSÕES / FASES COM CARDS FLUTUANTES -->
+        <section>
+            <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;margin-bottom:1.5rem;font-size:1.6rem;" class="floating-emoji">
+                📡 Missões de Exploração
+            </h2>
+            <div class="missions-grid">
+                <div class="mission-card" id="mission1">
+                    <div class="mission-icon">🔍</div>
+                    <span class="mission-level">FASE 1</span>
+                    <h3>Descoberta Inicial</h3>
+                    <p>Aprenda sobre o Hipocampo e sua função na formação de memórias.</p>
+                    <div class="mission-status status-available" id="mission1Status">▶ Disponível</div>
+                </div>
+                <div class="mission-card locked" id="mission2">
+                    <div class="mission-icon">🧩</div>
+                    <span class="mission-level">FASE 2</span>
+                    <h3>Circuitos da Memória</h3>
+                    <p>Explore como as memórias são consolidadas durante o sono.</p>
+                    <div class="mission-status status-locked" id="mission2Status">🔒 Bloqueado</div>
+                </div>
+                <div class="mission-card locked" id="mission3">
+                    <div class="mission-icon">⚡</div>
+                    <span class="mission-level">FASE 3</span>
+                    <h3>Sinapses e Emoções</h3>
+                    <p>Descubra o papel da amígdala nas respostas emocionais.</p>
+                    <div class="mission-status status-locked" id="mission3Status">🔒 Bloqueado</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DESAFIO / QUIZ DA FASE 1 -->
+        <section class="challenge-panel" id="challengePanel">
